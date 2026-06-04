@@ -1,0 +1,23 @@
+# ── docker-compose.yml ────────────────────────────────────
+# Covers: Docker, Kubernetes-ready, MLOps, CI/CD
+
+version: "3.9"
+
+services:
+  hr-chatbot:
+    build: .
+    container_name: hr_chatbot_api
+    ports:
+      - "8000:8000"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - ENV=production
+    volumes:
+      - ./models:/app/models
+    restart: unless-stopped
+
+  # Optional: Add Redis for session memory scaling
+  # redis:
+  #   image: redis:alpine
+  #   ports:
+  #     - "6379:6379"
